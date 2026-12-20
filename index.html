@@ -102,10 +102,7 @@ option{background:var(--night);color:var(--ink)}
 .book{background:var(--brown);padding:clamp(76px,9vw,130px) max(20px,calc(50vw - 390px))}
 .book>div>p{color:var(--soft);font-size:19px;margin:18px auto 0;max-width:46ch;text-align:center}
 .book h2{text-align:center}
-.msg{margin-top:28px}
 form{margin-top:52px}
-.msg span{display:block;color:var(--soft);font-size:15px;margin-bottom:8px}
-.msg output{display:block;background:var(--forest);color:#fff;padding:16px 18px;border-radius:14px 14px 3px 14px;line-height:1.5;overflow-wrap:anywhere}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;align-content:start}
 .full{grid-column:1/-1}
 label{display:block;font-weight:500;font-size:16px}
@@ -222,7 +219,6 @@ footer{background:var(--night);color:#fff}
   <div>
     <h2>When would you like to come?</h2>
     <p>Fill in your dates and we’ll open WhatsApp with the message already written. You just press send.</p>
-    <div class="msg"><span>Your message</span><output id="preview" for="guests start end pack name"></output></div>
   </div>
   <form id="form" novalidate>
     <label class="full">Your name (optional)<input id="name" name="name" autocomplete="name" maxlength="60"></label>
@@ -294,7 +290,7 @@ const message = () => {
 };
 const refresh = () => {
   f.end.min = nextDay(f.start.value || iso(new Date()));
-  const t = message(); $("preview").textContent = t;
+  const t = message();
   for (const a of document.querySelectorAll("a.wa")) a.href = link(t);
 };
 const problem = () => {
